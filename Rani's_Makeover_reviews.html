@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rani's Makeover – Share Your Experience</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=DM+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFFAEC; --card:#FFFFFF; --soft:#F3E5B8; --caramel:#B68B51; --gold:#D6AD55; --choc:#624832;
+  --text:#3E2D20; --muted:#7A6450; --line:#624832; --field:#FFFAEC; --dots:rgba(214,173,85,.18);
+  --on-gold:#3E2D20; --on-chip:#FFFAEC; --dk-bg:#624832; --dk-tx:#FFFAEC; --dk-sh:#B68B51;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+:root[data-theme="dark"]{
+  --bg:#211A16; --card:#30251F; --soft:#3B2E25; --caramel:#B68B51; --gold:#D6AD55; --choc:#D6AD55;
+  --text:#FFF4E4; --muted:#CDB99E; --line:#D6AD55; --field:#2A211C; --dots:rgba(214,173,85,.10);
+  --on-gold:#211A16; --on-chip:#211A16; --dk-bg:#FFF4E4; --dk-tx:#211A16; --dk-sh:#B68B51;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans',system-ui,sans-serif;font-size:17px;line-height:1.55;overflow-x:hidden;min-height:100vh;transition:background .4s,color .4s;
+  background-image:radial-gradient(circle at 1px 1px,var(--dots) 1px,transparent 0);background-size:18px 18px}
+button,textarea{font:inherit;color:inherit}
+h2{font-family:'Fraunces',Georgia,serif;font-weight:900;margin:0;line-height:1.05;color:var(--choc)}
+.wrap{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:12px clamp(14px,4vw,22px) 60px}
+@media (min-width:760px){.wrap{max-width:660px;padding-top:24px}}
+#stardust{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+
+/* entrance: staggered rise */
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.rise{animation:rise .8s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,0s)}
+.fade{animation:fade 1s ease both}
+
+/* header and logo */
+.brand{position:relative;display:flex;align-items:center;gap:14px;padding:10px 0 4px}
+.logo-wrap{position:relative;flex:none;width:clamp(80px,22vw,100px);height:clamp(80px,22vw,100px);border-radius:50%;transition:filter .5s}
+.logo-wrap:hover{filter:drop-shadow(0 0 14px rgba(214,173,85,.75))}
+.logo-wrap::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;
+  background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.7) 50%,transparent 62%);background-size:260% 100%;
+  mix-blend-mode:overlay;animation:shine 6s ease-in-out infinite}
+@keyframes shine{0%{background-position:120% 0}55%,100%{background-position:-60% 0}}
+.logo{width:100%;height:100%;display:block}
+.brand b{display:block;font-family:'Fraunces',serif;font-weight:900;font-size:clamp(1.8rem,7vw,2.3rem);line-height:.95;color:var(--choc)}
+.brand small{display:inline-block;margin-top:8px;padding:3px 10px;font-size:.68rem;font-weight:800;letter-spacing:.16em;color:var(--choc);background:var(--gold);border:2px solid var(--choc);border-radius:999px}
+.brand .flower{position:absolute;top:-6px;right:-2px;width:42px;height:42px;animation:bloom 9s ease-in-out infinite}
+.brand .flower:hover{animation:wiggle .6s ease}
+@keyframes bloom{0%,100%{transform:rotate(-10deg) scale(.96)}50%{transform:rotate(10deg) scale(1.04)}}
+@keyframes wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}}
+.petals{transform-origin:24px 24px;animation:petals 10s ease-in-out infinite}
+@keyframes petals{0%,70%,100%{transform:scale(1)}80%{transform:scale(1.14)}}
+
+/* toggle */
+.toggle{position:absolute;top:14px;right:0;display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 14px;border:3px solid var(--line);border-radius:14px;background:var(--card);cursor:pointer;font-weight:800;font-size:.84rem;color:var(--choc);box-shadow:3px 3px 0 var(--line);transition:transform .15s,box-shadow .15s}
+.toggle:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--line)}
+.toggle:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--line)}
+.toggle svg{width:18px;height:18px}
+
+/* progress */
+.progress{margin-top:18px}
+.progress .meta{display:flex;justify-content:space-between;font-size:.8rem;font-weight:800;letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
+.bar{height:10px;margin-top:8px;border:2px solid var(--line);border-radius:999px;background:var(--field);overflow:hidden}
+.bar i{display:block;height:100%;width:var(--pct);background:linear-gradient(90deg,#F3E5B8,#D6AD55,#B68B51);transition:width .9s cubic-bezier(.3,.7,.2,1)}
+
+/* sticker card */
+.sticker{position:relative;margin-top:22px;padding:26px clamp(18px,5vw,26px) 24px;background:var(--card);border:3px solid var(--line);border-radius:22px;box-shadow:5px 5px 0 var(--line);transition:transform .3s,box-shadow .3s}
+.sticker:hover{transform:translate(-2px,-3px);box-shadow:8px 8px 0 var(--line)}
+.tag{display:inline-block;background:var(--soft);border:2.5px solid var(--line);border-radius:12px;padding:3px 11px;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;transform:rotate(-3deg);margin-bottom:12px;color:var(--choc)}
+.sticker h2{font-size:clamp(1.9rem,7.5vw,2.5rem)}
+.sub{margin:10px 0 0;color:var(--muted);font-size:.97rem}
+
+/* floating stickers */
+.deco{position:absolute;pointer-events:none;z-index:2;user-select:none;filter:drop-shadow(3px 3px 0 var(--line))}
+.deco svg{display:block;width:100%;height:100%;overflow:visible}
+.heart-deco{animation:float 5s ease-in-out infinite}
+.heart-deco:hover{animation:bounce .5s ease}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(3deg)}}
+@keyframes bounce{0%,100%{transform:translateY(0)}40%{transform:translateY(-10px) scale(1.08)}70%{transform:translateY(-3px)}}
+
+/* stars with burst */
+.stars{display:flex;justify-content:space-between;gap:clamp(4px,2vw,8px);margin-top:20px;position:relative}
+.star{position:relative;flex:1;max-width:66px;aspect-ratio:1;border:3px solid var(--line);border-radius:16px;background:var(--field);cursor:pointer;padding:8px;box-shadow:3px 3px 0 var(--line);transition:transform .25s cubic-bezier(.3,1.5,.5,1),box-shadow .3s,background .35s}
+.star:hover{transform:translate(-1px,-3px) rotate(-6deg)}
+.star:active{transform:translate(3px,3px) scale(.96);box-shadow:0 0 0 var(--line)}
+.star:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.star svg{width:100%;height:100%;display:block;fill:var(--field);stroke:var(--line);stroke-width:1.6;stroke-linejoin:round;transition:fill .35s,transform .35s}
+.star.on{background:var(--gold);box-shadow:3px 3px 0 var(--line),0 0 16px 4px rgba(214,173,85,.55)}
+.star.on svg{fill:#FFF4C2}
+.star.selected{transform:scale(1.12)}
+.burst{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none}
+.spk{position:absolute;left:-3px;top:-3px;width:6px;height:6px;border-radius:50%;background:#FFE7A0;box-shadow:0 0 6px #D6AD55;animation:spk .8s ease-out forwards;transform:rotate(var(--a)) translateX(0)}
+@keyframes spk{0%{opacity:1;transform:rotate(var(--a)) translateX(0) scale(1)}100%{opacity:0;transform:rotate(var(--a)) translateX(var(--r)) scale(.2)}}
+.msg{min-height:1.8em;margin-top:14px;text-align:center;font-family:'Fraunces',serif;font-weight:900;font-size:clamp(1.1rem,4vw,1.3rem);color:var(--caramel);transition:color .3s}
+
+/* five-star celebration */
+.celebrate{position:relative;border-radius:18px;transition:box-shadow .6s}
+.celebrate .glow{position:absolute;inset:-18px;border-radius:24px;background:radial-gradient(circle,rgba(255,226,130,.55),transparent 70%);animation:glow 2.8s ease forwards;pointer-events:none;z-index:-1}
+@keyframes glow{0%{opacity:0}25%{opacity:1}100%{opacity:0}}
+.hearts{position:absolute;inset:0;pointer-events:none;overflow:visible}
+.hearts span{position:absolute;bottom:0;font-size:16px;color:var(--gold);animation:up 2.6s ease-out forwards}
+@keyframes up{0%{opacity:0;transform:translateY(0) scale(.6)}15%{opacity:1}100%{opacity:0;transform:translateY(-120px) scale(1.1)}}
+.twinkle{position:absolute;width:6px;height:6px;border-radius:50%;background:#FFE7A0;box-shadow:0 0 8px #D6AD55;animation:tw 1.8s ease-in-out forwards}
+@keyframes tw{0%{opacity:0;transform:scale(.3)}40%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.4)}}
+
+/* chips */
+.label{display:block;margin:22px 0 10px;font-size:.74rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--choc)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{position:relative;display:inline-flex;align-items:center;gap:0;min-height:46px;padding:0 16px;border:3px solid var(--line);border-radius:14px;background:var(--field);cursor:pointer;font-weight:800;font-size:.94rem;color:var(--text);box-shadow:3px 3px 0 var(--line);transition:transform .25s cubic-bezier(.3,1.5,.5,1),box-shadow .25s,background .3s,color .3s,padding .3s,gap .3s}
+.chip:hover{transform:translate(-2px,-2px) rotate(-1.5deg);box-shadow:5px 5px 0 var(--line)}
+.chip:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--line)}
+.chip svg{width:0;height:16px;opacity:0;transition:width .3s,opacity .3s}
+.chip svg path{stroke-dasharray:20;stroke-dashoffset:20;transition:stroke-dashoffset .4s .1s}
+.chip[aria-pressed="true"]{transform:scale(1.05);background:var(--caramel);color:#FFFAEC;gap:8px;padding:0 14px 0 12px}
+.chip[aria-pressed="true"] svg{width:16px;opacity:1}
+.chip[aria-pressed="true"] svg path{stroke-dashoffset:0}
+:root[data-theme="dark"] .chip[aria-pressed="true"]{color:#211A16;background:var(--gold)}
+textarea{width:100%;min-height:100px;padding:14px 16px;border:3px solid var(--line);border-radius:16px;background:var(--field);resize:vertical;font-size:1rem;color:var(--text);transition:box-shadow .2s}
+textarea:hover{box-shadow:3px 3px 0 var(--line)}
+textarea:focus-visible{outline:none;box-shadow:0 0 0 4px var(--gold)}
+textarea::placeholder{color:var(--muted)}
+
+/* length picker */
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.seg button{min-height:52px;padding:6px;border:3px solid var(--line);border-radius:14px;background:var(--field);cursor:pointer;font-weight:800;font-size:.86rem;line-height:1.15;box-shadow:3px 3px 0 var(--line);transition:transform .2s,box-shadow .2s,background .3s}
+.seg button:hover{transform:translate(-1px,-2px);background:var(--soft)}
+.seg button:active{transform:translate(3px,3px) scale(.97);box-shadow:0 0 0 var(--line)}
+.seg button[aria-pressed="true"]{background:var(--gold);color:var(--on-gold)}
+
+/* gold shine buttons */
+.btn{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:58px;margin-top:20px;padding:14px 24px;border:3px solid var(--line);border-radius:16px;background:linear-gradient(135deg,#F3E5B8 0%,#D6AD55 55%,#B68B51 100%);color:var(--on-gold);font-weight:800;font-size:clamp(.98rem,3.8vw,1.05rem);cursor:pointer;box-shadow:5px 5px 0 var(--line);transition:transform .2s,box-shadow .2s,filter .3s}
+.btn::after{content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent);transform:skewX(-20deg);transition:left .8s ease}
+.btn:hover:not(:disabled){transform:translate(2px,2px);box-shadow:3px 3px 0 var(--line);filter:brightness(1.05)}
+.btn:hover:not(:disabled)::after{left:130%}
+.btn:active:not(:disabled){transform:translate(5px,5px) scale(.98);box-shadow:0 0 0 var(--line)}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn:disabled{opacity:.5;cursor:not-allowed;box-shadow:3px 3px 0 var(--line)}
+.btn.dark{background:var(--dk-bg);color:var(--dk-tx);box-shadow:5px 5px 0 var(--dk-sh)}
+.btn.dark:hover:not(:disabled){box-shadow:3px 3px 0 var(--dk-sh)}
+.hint{margin:10px 0 0;text-align:center;font-size:.9rem;color:var(--muted)}
+
+/* draft */
+.draft{margin-top:20px;animation:rise .6s ease both}
+.draft textarea{min-height:170px;background:var(--card)}
+.draftbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;flex-wrap:wrap}
+.count{font-size:.86rem;color:var(--muted)}
+.shuffle{min-height:46px;padding:0 18px;border:3px solid var(--line);border-radius:14px;background:var(--soft);cursor:pointer;font-weight:800;color:var(--choc);box-shadow:3px 3px 0 var(--line);transition:transform .2s,box-shadow .2s}
+.shuffle:hover{transform:translate(-2px,-2px) rotate(-2deg);box-shadow:5px 5px 0 var(--line)}
+.shuffle:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--line)}
+
+.finish{position:relative;margin-top:24px}
+.finish p{margin:12px 0 0;text-align:center;font-size:.88rem;color:var(--muted)}
+
+/* address */
+.visit{margin-top:24px;padding:20px 22px;border:3px dashed var(--line);border-radius:20px;background:var(--card);text-align:center}
+.visit .label{margin:0 0 6px}
+.visit p{margin:0;font-family:'Fraunces',serif;font-weight:700;font-size:clamp(1.05rem,4vw,1.2rem);color:var(--choc);line-height:1.35}
+.visit span{display:block;margin-top:4px;font-size:.92rem;color:var(--muted)}
+
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(92vw,440px);padding:14px 18px;border:3px solid var(--line);border-radius:16px;background:var(--card);color:var(--choc);box-shadow:5px 5px 0 var(--gold);font-weight:800;font-size:.95rem;text-align:center;z-index:20;animation:up2 .35s ease both}
+@keyframes up2{from{opacity:0;transform:translate(-50%,12px)}to{opacity:1;transform:translate(-50%,0)}}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+.brand{flex-direction:column;justify-content:center;text-align:center;gap:10px;min-height:clamp(300px,62vw,340px);padding:0}
+.brand-name{position:relative;z-index:1;margin:0;font-family:'Fraunces',serif;font-weight:900;font-size:clamp(2rem,8vw,2.8rem);line-height:1;color:var(--choc)}
+@media (max-width:380px){
+  .stars{gap:4px}
+  .star{padding:6px;border-radius:12px}
+  .seg button{font-size:.78rem;min-height:48px}
+  .chip{padding:0 12px;font-size:.86rem}
+  .toggle{font-size:.76rem;padding:0 10px;min-height:38px}
+  .sticker{padding:22px 16px 20px}
+  .btn{font-size:.95rem;padding:12px 14px}
+}
+@media (max-width:760px){
+  .wrap{padding-left:14px;padding-right:14px}
+  .sticker h2{font-size:clamp(1.7rem,8vw,2.2rem)}
+}
+.brand .toggle{z-index:3}
+.brand .flower{top:auto;bottom:24px;right:4%;z-index:2}
+.ring{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.logo-stage{position:relative;z-index:1;width:clamp(200px,58vw,250px);height:clamp(200px,58vw,250px);display:flex;align-items:center;justify-content:center}
+.logo-stage::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;
+  background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.55) 50%,transparent 62%);background-size:260% 100%;
+  mix-blend-mode:overlay;animation:shine 6s ease-in-out infinite}
+.logo-png{width:100%;height:100%;object-fit:contain;display:block;clip-path:circle(49% at 50% 50%);filter:drop-shadow(0 10px 18px rgba(98,72,50,.28));transition:filter .5s}
+.logo-stage:hover .logo-png{filter:drop-shadow(0 0 20px rgba(214,173,85,.85))}
+.logo-fallback{width:100%;height:100%}
+.tagline{position:relative;z-index:1;margin:0;display:inline-block;padding:3px 12px;font-size:.7rem;font-weight:800;letter-spacing:.16em;color:var(--choc);background:var(--gold);border:2px solid var(--choc);border-radius:999px}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .rise,.fade{animation:none!important;opacity:1!important;transform:none!important}
+  .spk,.hearts span,.twinkle,.celebrate .glow{display:none!important}
+}
+</style>
+</head>
+<body>
+<canvas id="stardust" aria-hidden="true"></canvas>
+<div class="wrap" id="root"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js"></script>
+<script>
+const { useState, useEffect, useRef } = React;
+const html = htm.bind(React.createElement);
+
+/* ---------- configuration ---------- */
+const BUSINESS = {
+  name: "Rani's Makeover",
+  tagline: "BEAUTY • STYLE • CONFIDENCE",
+  address: "Near BJS College, Bakori Road, Wagholi",
+  googleReviewUrl: "https://g.page/r/CcWL0VXcnFwuEBE/review",
+  chips: [
+    ["makeup", "Makeup"], ["hair", "Hair styling"], ["skin", "Skin treatment"], ["staff", "Staff"],
+    ["service", "Service"], ["clean", "Cleanliness"], ["ambience", "Ambience"], ["pricing", "Pricing"]
+  ],
+  ratingMessages: ["We'll work harder to improve!", "Thank you for your honest feedback.", "We're glad you shared your experience!", "We're so happy you enjoyed it!", "We're absolutely delighted!"]
+};
+const ASPECT = {
+  makeup: "makeup", hair: "hair styling", skin: "skin treatment", staff: "the staff",
+  service: "service", clean: "cleanliness", ambience: "ambience", pricing: "pricing"
+};
+
+/* ---------- review library ----------
+   Five ratings, each with its own openers. Lower stars use negative, honest wording;
+   3 stars is balanced; 4 and 5 are positive. Every draft is built only from the
+   star rating, the chips the customer picked and the comment they wrote. Nothing is invented.
+   Natural style: 12 openers x 10 middles x 10 closers = 1,200 unique drafts per rating.
+   Short style: 12 x 10 = 120 unique drafts per rating. */
+const OPENERS = [
+  ["I was disappointed with my visit to Rani's Makeover.", "My experience at Rani's Makeover did not meet what I expected.", "Sadly, my visit to Rani's Makeover was not a good one.", "I left Rani's Makeover feeling let down.", "My visit to Rani's Makeover was far from what I hoped for.", "I came to Rani's Makeover with high hopes, and they were not met.", "Unfortunately, I was not happy with my appointment at Rani's Makeover.", "My time at Rani's Makeover left me unhappy.", "I expected much more from Rani's Makeover.", "Honestly, my visit to Rani's Makeover was disappointing.", "I did not have a good experience at Rani's Makeover.", "My appointment at Rani's Makeover was a letdown."],
+  ["My visit to Rani's Makeover was below my expectations.", "I had a mixed experience at Rani's Makeover, leaning towards disappointed.", "Rani's Makeover has potential, but my visit fell short.", "I was not fully happy with my visit to Rani's Makeover.", "My experience at Rani's Makeover had some issues.", "Rani's Makeover missed the mark for me this time.", "I wanted to love my visit to Rani's Makeover, but it was not quite there.", "A few things let my visit to Rani's Makeover down.", "I left Rani's Makeover with mixed feelings.", "My recent visit to Rani's Makeover did not go as I hoped.", "Not every part of my visit to Rani's Makeover was good.", "My visit to Rani's Makeover left room for improvement."],
+  ["My visit to Rani's Makeover was okay overall.", "I had a decent experience at Rani's Makeover.", "My visit to Rani's Makeover was fine, with some good and some less good parts.", "Rani's Makeover gave me an average experience.", "My appointment at Rani's Makeover was satisfactory.", "Overall, my visit to Rani's Makeover was reasonable.", "I had a middle-of-the-road visit to Rani's Makeover.", "My experience at Rani's Makeover was neither bad nor outstanding.", "Rani's Makeover was fine for my visit.", "My visit to Rani's Makeover met some of my expectations.", "I found my visit to Rani's Makeover mostly alright.", "My time at Rani's Makeover was pleasant enough."],
+  ["I had a good experience at Rani's Makeover.", "I enjoyed my visit to Rani's Makeover.", "My visit to Rani's Makeover was pleasant and well handled.", "I was happy with my appointment at Rani's Makeover.", "Rani's Makeover did a good job during my visit.", "I left Rani's Makeover feeling good about my visit.", "My experience at Rani's Makeover was positive.", "I'm glad I chose Rani's Makeover for my visit.", "Rani's Makeover delivered a nice visit overall.", "I had a really nice time at Rani's Makeover.", "My visit to Rani's Makeover went well.", "It was a good visit to Rani's Makeover."],
+  ["I had a wonderful experience at Rani's Makeover.", "My visit to Rani's Makeover was excellent from start to finish.", "I absolutely loved my time at Rani's Makeover.", "Rani's Makeover exceeded my expectations.", "I was thrilled with my visit to Rani's Makeover.", "My appointment at Rani's Makeover was a delight.", "I left Rani's Makeover feeling happy with my look.", "Rani's Makeover made my visit something to remember.", "Every part of my visit to Rani's Makeover was lovely.", "I would describe my visit to Rani's Makeover as truly special.", "Rani's Makeover is a fantastic place, and my visit proved it.", "I could not have asked for a better visit to Rani's Makeover."]
+];
+// Middle sentences: the chips the customer picked go into the placeholder. Used when chips exist.
+const MIDDLE = {
+  neg: [
+    x => `The ${x} needs improvement.`, x => `I was not happy with the ${x}.`, x => `The ${x} did not meet my expectations.`,
+    x => `I'd like to see changes to the ${x}.`, x => `The ${x} was the main thing that let me down.`, x => `I felt the ${x} could be much better.`,
+    x => `Problems with the ${x} stood out to me.`, x => `The ${x} was below what I had hoped for.`, x => `I hope the team looks closely at the ${x}.`,
+    x => `The ${x} was the weakest part of my visit.`
+  ],
+  mid: [
+    x => `The ${x} was alright.`, x => `The ${x} was good in some ways and could be better in others.`, x => `I thought the ${x} was fair.`,
+    x => `The ${x} worked, though there is room to improve.`, x => `The ${x} was acceptable.`, x => `The ${x} was decent but not memorable.`,
+    x => `I'd say the ${x} was about average.`, x => `The ${x} did its job.`, x => `Some parts of the ${x} were good, others less so.`,
+    x => `The ${x} was reasonable for what I paid.`
+  ],
+  pos: [
+    x => `I especially liked the ${x}.`, x => `The ${x} was great.`, x => `${x.charAt(0).toUpperCase() + x.slice(1)} stood out to me.`,
+    x => `I was impressed with the ${x}.`, x => `The ${x} really made the difference for me.`, x => `Special praise for the ${x}.`,
+    x => `I'd highlight the ${x} as a real strength.`, x => `The ${x} was done well.`, x => `I loved what they did with the ${x}.`,
+    x => `The ${x} was a highlight of my visit.`
+  ]
+};
+// Used when the customer picked no chips.
+const GENERIC = {
+  neg: ["Overall, I did not leave satisfied.", "There was a lot I would like to see done differently.", "I hope the team can take this feedback on board.", "The visit did not feel up to standard for me.", "I would have liked a better overall experience.", "Several things could have been handled much better.", "I expected more care and attention.", "It did not live up to what I had in mind.", "I hope the next client has a better time.", "I was let down by how the visit went."],
+  mid: ["Overall, it was an average visit.", "Some things were good and some could be better.", "Nothing stood out as bad, and nothing stood out as great.", "It was a fair experience for the price.", "I would say it was an acceptable visit.", "The visit did what I needed, nothing more.", "I've had better and I've had worse.", "It was a balanced experience overall.", "I'd call it a reasonable visit.", "It met my basic needs."],
+  pos: ["Overall, I left happy.", "Everything felt considered and well done.", "I felt looked after from start to finish.", "It was a relaxing and enjoyable visit.", "The team made the whole visit feel easy.", "I'd say it was a very good experience.", "Thank you for making the visit enjoyable.", "It was a pleasure to visit.", "I felt comfortable and well cared for.", "I'm glad I came."]
+};
+const CLOSERS = {
+  neg: ["I hope the team can improve.", "I am sharing this so things can get better.", "I would like to see changes before I return.", "I hope my feedback helps the team.", "I am not sure I will be back, but I hope things improve.", "I would like another chance to feel satisfied.", "Here's hoping the next visit is better.", "I am being honest because I want the team to grow.", "I'd appreciate it if the team looked into this.", "Thank you for reading my honest feedback."],
+  mid: ["There is room to grow, but I appreciate the effort.", "I'd be happy to see a few improvements next time.", "I may come back to see how things have changed.", "Overall, it was a fair visit.", "I hope the next one feels even better.", "Thanks for taking the time to read this.", "The team clearly tries, and I respect that.", "I'd consider visiting again.", "Overall, a reasonable experience.", "Thank you for your time."],
+  pos: ["Would happily visit again.", "Thank you, team!", "I'd recommend Rani's Makeover to friends and family.", "Can't wait to come back.", "Highly recommended.", "Thank you for making me feel welcome.", "I'll be back soon.", "Thank you for a lovely visit.", "Grateful for such a warm welcome.", "I'll tell my friends about you."]
+};
+
+function groupOf(r) { return r <= 2 ? "neg" : r === 3 ? "mid" : "pos"; }
+function joinList(items) {
+  return items.length < 2 ? items.join("") : items.slice(0, -1).join(", ") + " and " + items[items.length - 1];
+}
+function countFor(style) { return OPENERS[0].length * 10 * (style === "short" ? 1 : CLOSERS.pos.length); }
+
+// Build one draft from a combination index k. The same inputs and k always give the same text.
+function buildDraft({ rating, chips, comment, style, k }) {
+  const g = groupOf(rating), O = OPENERS[rating - 1], Mn = MIDDLE[g], Cl = CLOSERS[g];
+  const o = k % O.length;
+  const m = Math.floor(k / O.length) % Mn.length;
+  const c = Math.floor(k / (O.length * Mn.length)) % Cl.length;
+  const middle = chips.length ? Mn[m](joinList(chips.map(id => ASPECT[id]))) : GENERIC[g][m];
+  const note = comment.trim();
+  const noteSentence = note ? (/[.!?]$/.test(note) ? note : note + ".") : "";
+  const parts = style === "short" ? [O[o], middle]
+    : style === "natural" ? [O[o], middle, Cl[c]]
+    : [O[o], middle, noteSentence, Cl[c]];
+  return parts.filter(Boolean).join(" ");
+}
+
+/* ---------- clipboard ---------- */
+async function copyText(text) {
+  if (!text) return false;
+  try { await navigator.clipboard.writeText(text); return true; } catch (e) {}
+  try {
+    const ta = document.createElement("textarea");
+    ta.value = text; ta.style.cssText = "position:fixed;opacity:0;left:-9999px";
+    document.body.appendChild(ta); ta.select();
+    const ok = document.execCommand("copy"); ta.remove(); return ok;
+  } catch (e) { return false; }
+}
+
+/* ---------- golden stardust background (canvas, behind content, cleaned up on unmount) ---------- */
+function Stardust() {
+  useEffect(() => {
+    const c = document.getElementById("stardust");
+    const ctx = c.getContext("2d");
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let w = 0, h = 0, dpr = 1, parts = [], raf = 0;
+    const N = () => (innerWidth < 760 ? 30 : 70);
+    const size = () => {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = innerWidth; h = innerHeight;
+      c.width = w * dpr; c.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    const make = () => ({
+      x: Math.random() * w, y: Math.random() * h, r: Math.random() * 1.2 + 0.4,
+      vx: (Math.random() - 0.5) * 0.12, vy: (Math.random() - 0.5) * 0.1 - 0.03,
+      a: Math.random() * 0.4 + 0.15, ph: Math.random() * 6.28, sp: Math.random() * 0.6 + 0.6, spark: 0
+    });
+    const draw = () => {
+      ctx.clearRect(0, 0, w, h);
+      for (const p of parts) {
+        ctx.globalAlpha = p.a * (0.6 + 0.4 * Math.sin(p.ph * 2));
+        ctx.fillStyle = "#D6AD55";
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill();
+        if (p.spark > 0) { // tiny sparkle: a short cross flash
+          ctx.globalAlpha = p.spark * 0.8; ctx.strokeStyle = "#FFE7A0"; ctx.lineWidth = 0.7;
+          ctx.beginPath(); ctx.moveTo(p.x - 4, p.y); ctx.lineTo(p.x + 4, p.y); ctx.moveTo(p.x, p.y - 4); ctx.lineTo(p.x, p.y + 4); ctx.stroke();
+        }
+      }
+      ctx.globalAlpha = 1;
+    };
+    const step = () => {
+      for (const p of parts) {
+        p.ph += 0.01 * p.sp;
+        p.x += p.vx + Math.sin(p.ph) * 0.08; p.y += p.vy;
+        if (p.y < -5) p.y = h + 5; if (p.y > h + 5) p.y = -5;
+        if (p.x < -5) p.x = w + 5; if (p.x > w + 5) p.x = -5;
+        if (p.spark === 0 && Math.random() < 0.0008) p.spark = 1;
+        if (p.spark > 0) { p.spark *= 0.94; if (p.spark < 0.02) p.spark = 0; }
+      }
+      draw();
+      raf = requestAnimationFrame(step);
+    };
+    const init = () => { size(); parts = Array.from({ length: N() }, make); };
+    const onResize = () => { init(); if (reduce) draw(); };
+    const onVis = () => { cancelAnimationFrame(raf); if (!document.hidden && !reduce) raf = requestAnimationFrame(step); };
+    init();
+    if (reduce) draw(); else raf = requestAnimationFrame(step);
+    window.addEventListener("resize", onResize);
+    document.addEventListener("visibilitychange", onVis);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("resize", onResize);
+      document.removeEventListener("visibilitychange", onVis);
+    };
+  }, []);
+  return null;
+}
+
+/* ---------- decorative logo and flower ---------- */
+const Logo = () => html`<svg class="logo" viewBox="0 0 200 200" role="img" aria-label="Rani's Makeover logo">
+  <defs>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFE27A"/><stop offset=".55" stop-color="#E9B22E"/><stop offset="1" stop-color="#B9800F"/>
+    </linearGradient>
+    <linearGradient id="wing" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FFE27A"/><stop offset=".6" stop-color="#E8A92B"/><stop offset="1" stop-color="#B9800F"/>
+    </linearGradient>
+    <radialGradient id="face" cx="50%" cy="45%" r="60%">
+      <stop offset="0" stop-color="#FFFCF0"/><stop offset="1" stop-color="#F7E6A8"/>
+    </radialGradient>
+  </defs>
+  <circle cx="100" cy="100" r="97" fill="url(#rim)"/>
+  <circle cx="100" cy="100" r="82" fill="url(#face)"/>
+  <circle cx="100" cy="100" r="82" fill="none" stroke="#D9A23A" stroke-width="2"/>
+  <path d="M46 116 C60 92 78 84 96 92 C82 92 72 100 64 112 C58 120 52 122 46 116Z" fill="url(#wing)"/>
+  <path d="M38 102 C52 78 72 72 92 80 C80 82 70 88 60 102 C54 110 46 110 38 102Z" fill="url(#wing)"/>
+  <path d="M50 132 C66 118 86 116 106 124 C92 124 80 130 70 138 C62 142 54 140 50 132Z" fill="url(#wing)"/>
+  <text x="92" y="140" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-weight="900" font-size="112" fill="#6B3A14">R</text>
+  <path d="M136 92 L168 92 L168 98 L160 98 L160 136 L170 136 L170 142 L134 142 L134 136 L144 136 L144 102 L136 102Z" fill="#6B3A14"/>
+  <circle cx="152" cy="76" r="9" fill="#6B3A14"/>
+  <path d="M136 48 L140 36 L147 45 L152 32 L157 45 L164 36 L168 48 Z" fill="url(#wing)" stroke="#B9800F" stroke-width="1" stroke-linejoin="round"/>
+  <rect x="136" y="48" width="32" height="5" rx="2" fill="#C9902A"/>
+</svg>`;
+
+const FlowerIcon = () => html`<svg viewBox="0 0 48 48" aria-hidden="true" style=${{ width: "100%", height: "100%", overflow: "visible" }}>
+  <g class="petals" fill="#F3E5B8" stroke="#624832" stroke-width="2.2">${[0, 72, 144, 216, 288].map(r => html`<ellipse cx="24" cy="12" rx="7" ry="11" transform=${"rotate(" + r + " 24 24)"}/>`)}</g>
+  <circle cx="24" cy="24" r="5" fill="#B68B51" stroke="#624832" stroke-width="2"/></svg>`;
+
+const HeartIcon = () => html`<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 42 C8 30 4 22 4 15 C4 8 10 4 16 4 C20 4 23 7 24 10 C25 7 28 4 32 4 C38 4 44 8 44 15 C44 22 40 30 24 42Z" fill="#D6AD55" stroke="#624832" stroke-width="2.5"/></svg>`;
+
+const SunIcon = () => html`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>`;
+const MoonIcon = () => html`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>`;
+
+/* AXON-style particle ring: a gold particle cloud shaped like a ring around the logo.
+   The cursor stirs it with a short swirl and push; particles spring back within about two seconds. */
+const StardustRing = () => {
+  const ref = useRef(null);
+  useEffect(() => {
+    const c = ref.current;
+    const ctx = c.getContext("2d");
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let w = 0, h = 0, dpr = 1, pts = [], raf = 0, mx = -999, my = -999, sp = 0;
+    const N = () => (innerWidth < 760 ? 240 : 560);
+    const draw = () => {
+      ctx.clearRect(0, 0, w, h);
+      for (const p of pts) {
+        ctx.globalAlpha = p.a * (0.55 + 0.45 * Math.sin(p.ph));
+        ctx.fillStyle = p.gold ? "#D6AD55" : "#FFF4C2";
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    };
+    const layout = () => {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const r = c.getBoundingClientRect();
+      w = r.width; h = r.height;
+      c.width = w * dpr; c.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const R = Math.min(w, h) * 0.44, cx = w / 2, cy = h / 2;
+      pts = Array.from({ length: N() }, () => {
+        const a = Math.random() * 6.283, rr = R * (1 + (Math.random() - 0.5) * 0.16);
+        const tx = cx + Math.cos(a) * rr, ty = cy + Math.sin(a) * rr;
+        return {
+          tx, ty, x: reduce ? tx : tx + (Math.random() - 0.5) * w, y: reduce ? ty : ty + (Math.random() - 0.5) * h,
+          vx: 0, vy: 0, r: Math.random() * 1.1 + 0.3, a: Math.random() * 0.5 + 0.3,
+          ph: Math.random() * 6.28, gold: Math.random() < 0.85
+        };
+      });
+      if (reduce) draw();
+    };
+    const step = () => {
+      const LIM = 110;
+      for (const p of pts) {
+        p.ph += 0.02;
+        const dx = p.x - mx, dy = p.y - my, d2 = dx * dx + dy * dy;
+        if (d2 < LIM * LIM) {
+          const d = Math.sqrt(d2) || 1, f = (1 - d / LIM) * (0.5 + Math.min(sp, 40) / 30);
+          const nx = dx / d, ny = dy / d;
+          p.vx += nx * f * 0.8 - ny * f * 0.5;
+          p.vy += ny * f * 0.8 + nx * f * 0.5;
+        }
+        p.vx += (p.tx - p.x) * 0.02; p.vy += (p.ty - p.y) * 0.02;
+        p.vx *= 0.9; p.vy *= 0.9;
+        p.x += p.vx; p.y += p.vy;
+      }
+      sp *= 0.85;
+      draw();
+      raf = requestAnimationFrame(step);
+    };
+    const onMove = (e) => {
+      const r = c.getBoundingClientRect();
+      const nx = e.clientX - r.left, ny = e.clientY - r.top;
+      sp = Math.hypot(nx - mx, ny - my);
+      mx = nx; my = ny;
+    };
+    const onVis = () => {
+      cancelAnimationFrame(raf);
+      if (!document.hidden && !reduce) raf = requestAnimationFrame(step);
+    };
+    layout();
+    if (!reduce) raf = requestAnimationFrame(step);
+    window.addEventListener("pointermove", onMove, { passive: true });
+    window.addEventListener("resize", layout);
+    document.addEventListener("visibilitychange", onVis);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("resize", layout);
+      document.removeEventListener("visibilitychange", onVis);
+    };
+  }, []);
+  return html`<canvas ref=${ref} class="ring" aria-hidden="true"></canvas>`;
+};
+
+/* Your PNG logo (uploaded as a page asset). Falls back to the drawn badge if the image cannot load. */
+const LogoStage = () => {
+  const [ok, setOk] = useState(true);
+  return html`<div class="logo-stage rise" style=${{ "--d": "0.1s" }}>
+    ${ok
+      ? html`<img class="logo-png" src="./Crowned Ri Golden Badge.png" alt="Rani's Makeover crowned gold badge" onError=${() => setOk(false)} />`
+      : html`<div class="logo-fallback"><${Logo} /></div>`}</div>`;
+};
+
+const Header = ({ dark, onToggle }) => html`<header class="brand">
+  <button class="toggle" type="button" aria-pressed=${dark} onClick=${onToggle}>
+    ${dark ? html`<${SunIcon} />` : html`<${MoonIcon} />`}${dark ? "Light mode" : "Dark mode"}</button>
+  <${StardustRing} />
+  <${LogoStage} />
+  <h1 class="brand-name rise" style=${{ "--d": "0.2s" }}>${BUSINESS.name}</h1>
+  <p class="tagline rise" style=${{ "--d": "0.3s" }}>${BUSINESS.tagline}</p>
+  <span class="deco flower" aria-hidden="true"><${FlowerIcon} /></span>
+</header>`;
+
+/* ---------- sparkle burst on a star ---------- */
+const Burst = ({ id }) => html`<span class="burst" key=${id} aria-hidden="true">
+  ${[0, 45, 90, 135, 180, 225, 270, 315].map((a, i) => html`<span class="spk" key=${i} style=${{ "--a": a + "deg", "--r": (34 + (i % 2) * 10) + "px" }}></span>`)}</span>`;
+
+const Stars = ({ value, onChange, celebrate }) => {
+  const [hover, setHover] = useState(0);
+  const [pop, setPop] = useState({ n: 0, k: 0 });
+  const shown = hover || value;
+  const click = (n) => {
+    onChange(n);
+    setPop({ n, k: pop.k + 1 });
+  };
+  return html`<section class=${"sticker rise" + (celebrate ? " celebrate" : "")} style=${{ "--d": "0.35s" }} aria-labelledby="h-rate">
+    ${celebrate && html`<span class="glow" aria-hidden="true"></span>`}
+    <${Celebration} run=${celebrate} />
+    <span class="tag">Step 1</span>
+    <h2 id="h-rate">How was your experience?</h2>
+    <p class="sub">Your rating sets the tone of your draft. Be as honest as you like.</p>
+    <div class="stars" role="radiogroup" aria-label="Star rating" onMouseLeave=${() => setHover(0)}>
+      ${[1, 2, 3, 4, 5].map((n) => html`<button key=${n} type="button" role="radio" aria-checked=${value === n}
+        aria-label=${n + (n === 1 ? " star" : " stars")}
+        class=${"star" + (n <= shown ? " on" : "") + (value === n ? " selected" : "")}
+        onMouseEnter=${() => setHover(n)} onFocus=${() => setHover(n)} onBlur=${() => setHover(0)}
+        onClick=${() => click(n)}>
+        ${pop.n === n && html`<${Burst} id=${pop.k} />`}
+        <svg viewBox="0 0 24 24"><path d="M12 2.8l2.7 5.8 6.3.8-4.6 4.4 1.2 6.3L12 17l-5.6 3.1 1.2-6.3L3 9.4l6.3-.8z"/></svg></button>`)}
+    </div>
+    <div class="msg" aria-live="polite">${value ? BUSINESS.ratingMessages[value - 1] : ""}</div>
+    ${celebrate && html`<p class="msg" style=${{ marginTop: "6px", fontSize: "1.2rem", color: "var(--choc)" }}>You made our day beautiful!</p>`}
+  </section>`;
+};
+
+// Short celebration: hearts float up and tiny sparkles appear around the rating area.
+const Celebration = ({ run }) => {
+  if (!run) return null;
+  const hearts = [12, 30, 52, 70, 86];
+  const dots = [[4, 8], [92, 14], [6, 78], [94, 72], [50, 2], [24, 92]];
+  return html`<div class="hearts" aria-hidden="true" style=${{ position: "absolute", inset: 0 }}>
+    ${hearts.map((x, i) => html`<span key=${"h" + i} style=${{ left: x + "%", animationDelay: (i * 0.18) + "s" }}>♥</span>`)}
+    ${dots.map(([x, y], i) => html`<i key=${"d" + i} class="twinkle" style=${{ left: x + "%", top: y + "%", animationDelay: (i * 0.12) + "s" }}></i>`)}
+  </div>`;
+};
+
+const Chips = ({ chips, onToggle, comment, onComment }) => html`<section class="sticker rise" style=${{ marginTop: "22px", "--d": "0.5s" }} aria-labelledby="h-fb">
+  <span class="deco heart-deco" style=${{ width: "44px", height: "44px", top: "-20px", right: "-12px" }} aria-hidden="true"><${HeartIcon} /></span>
+  <span class="tag">Step 2 · optional</span>
+  <h2 id="h-fb" style=${{ fontSize: "clamp(1.6rem,6vw,2rem)" }}>What stood out for you?</h2>
+  <span class="label">Pick any that apply</span>
+  <div class="chips">${BUSINESS.chips.map(([k, l]) => html`<button key=${k} type="button" class="chip"
+    aria-pressed=${chips.includes(k)} onClick=${() => onToggle(k)}>
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" pathLength="20"/></svg>${l}</button>`)}</div>
+  <span class="label" style=${{ marginTop: "18px" }}>Anything else? (optional)</span>
+  <textarea aria-label="Tell us more about your experience" placeholder="Tell us a little more about your experience..." value=${comment} onInput=${(e) => onComment(e.target.value)}></textarea>
+</section>`;
+
+const Generator = ({ rating, style, setStyle, onCreate, made, draft, setDraft, onShuffle, total, index }) => html`<section class="sticker rise" style=${{ marginTop: "22px", "--d": "0.6s" }} aria-labelledby="h-gen">
+  <span class="tag">Step 3</span>
+  <h2 id="h-gen" style=${{ fontSize: "clamp(1.6rem,6vw,2rem)" }}>Write it for me</h2>
+  <span class="label">Length</span>
+  <div class="seg" role="group" aria-label="Review length">
+    ${[["short", "Short"], ["natural", "Natural"], ["detailed", "Detailed"]].map(([k, l]) => html`<button key=${k} type="button" aria-pressed=${style === k} onClick=${() => setStyle(k)}>${l}</button>`)}
+  </div>
+  ${!made && html`<button class="btn" type="button" disabled=${!rating} onClick=${onCreate}>Create my review ✨</button>`}
+  ${!rating && !made && html`<p class="hint">Choose a star rating first.</p>`}
+  ${made && html`<div class="draft">
+    <span class="label">Your draft (edit freely)</span>
+    <textarea aria-label="Your review draft" value=${draft} onInput=${(e) => setDraft(e.target.value)}></textarea>
+    <div class="draftbar">
+      <span class="count">Draft ${index + 1} of ${total}</span>
+      <button class="shuffle" type="button" onClick=${onShuffle}>↻ Shuffle</button>
+    </div>
+  </div>`}
+</section>`;
+
+const Finish = ({ onGo, disabled }) => html`<section class="finish rise" style=${{ "--d": "0.7s" }}>
+  <button class="btn dark" type="button" onClick=${onGo} disabled=${disabled}>Copy review and post</button>
+  <p>Your review is copied, then Google opens. Paste it there and tap Post.</p>
+</section>`;
+
+const Visit = () => html`<section class="visit rise" style=${{ "--d": "0.8s" }} aria-labelledby="h-visit">
+  <span class="label" id="h-visit">Find us</span>
+  <p>Rani's Makeover</p>
+  <span>${BUSINESS.address}</span>
+</section>`;
+
+const Toast = ({ msg }) => msg ? html`<div class="toast" role="status" aria-live="polite">${msg}</div>` : null;
+
+/* ---------- progress: step and percent stay in sync ---------- */
+function progressOf({ rating, chips, comment, made }) {
+  const done = (rating ? 1 : 0) + ((chips.length || comment.trim()) ? 1 : 0) + (made ? 1 : 0);
+  const step = made ? 3 : rating ? 2 : 1;
+  return { step, pct: Math.round((done / 3) * 100) };
+}
+const Progress = ({ p }) => html`<div class="progress rise" style=${{ "--d": "0.4s" }} role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow=${p.pct} aria-label="Review progress">
+  <div class="meta"><span>Step ${p.step} of 3</span><span>${p.pct}% complete</span></div>
+  <div class="bar"><i style=${{ "--pct": p.pct + "%" }}></i></div>
+</div>`;
+
+/* ---------- app ---------- */
+function App() {
+  const [rating, setRating] = useState(0);
+  const [chips, setChips] = useState([]);
+  const [comment, setComment] = useState("");
+  const [style, setStyle] = useState("natural");
+  const [draft, setDraft] = useState("");
+  const [made, setMade] = useState(false);
+  const [index, setIndex] = useState(0);
+  const [toast, setToast] = useState("");
+  const [celebrate, setCelebrate] = useState(false);
+  const [dark, setDark] = useState(false);
+  const used = useRef(new Set());
+  const timers = useRef([]);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = dark ? "dark" : "light";
+  }, [dark]);
+  useEffect(() => () => timers.current.forEach(clearTimeout), []);
+  const later = (fn, ms) => { const t = setTimeout(fn, ms); timers.current.push(t); };
+
+  const total = countFor(style);
+  const say = (m) => { setToast(m); later(() => setToast(""), 5000); };
+
+  // Pick a combination not yet shown; restart the cycle once all have been shown.
+  const pickNext = (s) => {
+    const n = countFor(s);
+    if (used.current.size >= n) used.current = new Set();
+    let k;
+    do { k = Math.floor(Math.random() * n); } while (used.current.has(k));
+    used.current.add(k);
+    return k;
+  };
+  const make = (s = style, r = rating) => {
+    const k = pickNext(s);
+    setIndex(k);
+    setDraft(buildDraft({ rating: r, chips, comment, style: s, k }));
+    setMade(true);
+  };
+
+  // Once a draft exists, changing the star rating writes a fresh draft in that tone.
+  useEffect(() => {
+    if (made && rating) { used.current = new Set(); make(style, rating); }
+  }, [rating]);
+
+  const pickRating = (n) => {
+    setRating(n);
+    if (n === 5) {
+      setCelebrate(false);
+      later(() => setCelebrate(true), 0);
+      later(() => setCelebrate(false), 2800);
+    }
+  };
+
+  const changeStyle = (s) => {
+    setStyle(s);
+    if (made) { used.current = new Set(); make(s, rating); }
+  };
+
+  const toggleChip = (k) => setChips((c) => c.includes(k) ? c.filter((x) => x !== k) : [...c, k]);
+
+  // Open Google first so the tab is not blocked, then copy the review.
+  const go = async () => {
+    const win = window.open(BUSINESS.googleReviewUrl, "_blank");
+    const copied = await copyText(draft);
+    if (!win) return say(copied ? "Review copied! Your browser blocked the new tab. Open Google Maps and paste your review." : "Your browser blocked the tab. Open Google Maps from the link, then paste your review.");
+    say(copied ? "Review copied! Paste it on Google and tap Post." : "Couldn't copy automatically. Select your draft, copy it, then paste it on Google.");
+  };
+
+  return html`<div>
+    <${Stardust} />
+    <${Header} dark=${dark} onToggle=${() => setDark((d) => !d)} />
+    <${Progress} p=${progressOf({ rating, chips, comment, made })} />
+    <${Stars} value=${rating} onChange=${pickRating} celebrate=${celebrate} />
+    <${Chips} chips=${chips} onToggle=${toggleChip} comment=${comment} onComment=${setComment} />
+    <${Generator} rating=${rating} style=${style} setStyle=${changeStyle} onCreate=${() => make()} made=${made}
+      draft=${draft} setDraft=${setDraft} onShuffle=${() => make()} total=${total} index=${index} />
+    <${Finish} onGo=${go} disabled=${!made} />
+    <${Visit} />
+    <${Toast} msg=${toast} />
+  </div>`;
+}
+ReactDOM.createRoot(document.getElementById("root")).render(html`<${App} />`);
+</script>
+</body>
+</html>
